@@ -100,11 +100,11 @@ export const links = {
 
 export const stack = ['React', 'Node.js', 'Python', 'OpenAI', 'Claude', 'WebRTC', 'Twilio', 'Deepgram', 'MongoDB', 'AWS']
 
-// Order and artwork of the case studies
+// Order and pictures of the case studies. The pictures are illustrations with made-up data, see scripts/screens.html
 export const caseStudies = [
-  { slug: 'ai-interview-platform', art: 'mic' },
-  { slug: 'ai-outbound-dialer', art: 'phone' },
-  { slug: 'stealth-dialer', art: 'verdict' },
+  { slug: 'ai-interview-platform', art: 'interview' },
+  { slug: 'ai-outbound-dialer', art: 'dialer' },
+  { slug: 'stealth-dialer', art: 'stealth' },
 ].map((c) => ({ ...c, ...projects.find((p) => p.slug === c.slug) }))
 
 export const aiWork = [
@@ -135,7 +135,8 @@ export const results = [
 
 export const sideProjects = [
   {
-    art: 'code',
+    shots: ['reviewer-result', 'reviewer-github'],
+    alt: 'Screenshots of AI Code Reviewer finding a security bug and connecting to GitHub',
     name: 'AI Code Reviewer',
     tagline: 'Automated pull request review',
     text: 'Paste code or pick an open GitHub pull request, and it finds bugs, security and performance issues with line-level explanations and before/after fixes.',
@@ -144,7 +145,8 @@ export const sideProjects = [
     code: '', // the repo is private. Add its link here once it is public
   },
   {
-    art: 'air',
+    shots: ['air-draw', 'air-press', 'air-erase'],
+    alt: 'Screenshots of Air Canvas: a tracked hand drawing a line in the air, selecting and erasing',
     name: 'Air Canvas',
     tagline: 'Hand gesture drawing with an AI maths solver',
     text: 'Draw in the air with a finger. It tracks 21 points on your hand in the browser, turns gestures into draw, select, erase and pause, and solves handwritten maths step by step.',

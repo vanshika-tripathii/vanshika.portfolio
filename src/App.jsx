@@ -1,5 +1,6 @@
 import { MotionConfig } from 'motion/react'
 import { useSyncExternalStore } from 'react'
+import InkTrail from './scroll/InkTrail'
 import Mobile from './scroll/Mobile'
 import Scroll from './scroll/Scroll'
 
@@ -12,5 +13,10 @@ const subscribe = (cb) => {
 
 export default function App() {
   const wide = useSyncExternalStore(subscribe, () => query.matches)
-  return <MotionConfig reducedMotion="user">{wide ? <Scroll /> : <Mobile />}</MotionConfig>
+  return (
+    <MotionConfig reducedMotion="user">
+      {wide ? <Scroll /> : <Mobile />}
+      <InkTrail />
+    </MotionConfig>
+  )
 }

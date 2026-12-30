@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Case study pictures, 1280x800 each. All names and numbers are made up. Open with #interview, #dialer or #stealth and screenshot into public/work. -->
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=block" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { width: 1280px; height: 800px; overflow: hidden; font: 400 17px/1.45 Poppins; color: #3b2415; background: #ece0c2 url(../public/ink/paper.webp); background-blend-mode: multiply }
+  .hill { position: absolute; bottom: 0; left: -200px; height: 470px; opacity: .95 }
+  .sun { position: absolute; width: 460px; right: 10px; top: -30px; opacity: .8 }
+  .lap { position: absolute; left: 130px; top: 62px; width: 1020px; height: 626px; background: #23160e; border-radius: 24px 24px 6px 6px; padding: 20px 20px 24px; box-shadow: 0 30px 60px #3b241570 }
+  .base { position: absolute; left: 50px; top: 686px; width: 1180px; height: 28px; border-radius: 4px 4px 26px 26px; background: linear-gradient(#b58a5c, #6b4226 45%, #3b2415); box-shadow: 0 26px 36px #3b241560 }
+  .base:before { content: ''; position: absolute; left: 500px; width: 180px; height: 11px; border-radius: 0 0 12px 12px; background: #4a2f1b }
+  .scr { display: none; height: 100%; background: #fdfaee; border-radius: 8px; overflow: hidden; padding: 24px 28px }
+  .top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 22px; padding-bottom: 16px; border-bottom: 1px solid #3b241525; margin-bottom: 20px }
+  .pill { font-size: 15px; font-weight: 500; padding: 5px 14px; border-radius: 99px; background: #6b4226; color: #fff }
+  .soft { color: #7a5e48; font-size: 15px } .row { display: flex; gap: 20px } .card { border: 1px solid #3b241528; border-radius: 12px; padding: 16px 18px; background: #fff }
+  h4 { font: 600 17px Poppins; margin-bottom: 10px }
+  .wave { display: flex; align-items: center; gap: 5px; height: 92px; justify-content: center } .wave i { width: 6px; border-radius: 9px; background: #6b4226 }
+  .say { border-radius: 12px; padding: 11px 15px; margin-bottom: 11px; font-size: 16px; background: #f3e8d0 } .say b { display: block; font-size: 13px; color: #8a5c35 } .me { background: #6b4226; color: #fff } .me b { color: #ecd3b2 }
+  .num { font-size: 40px; font-weight: 600; line-height: 1.15 } .bar { height: 10px; border-radius: 9px; background: #efe3cb; overflow: hidden } .bar i { display: block; height: 100%; background: #6b4226; border-radius: 9px }
+  td { padding: 10.5px 0; border-top: 1px solid #3b241518; font-size: 16px } table { width: 100%; border-collapse: collapse } td:last-child { text-align: right }
+</style>
+<img class="sun" src="../public/ink/sun.webp" /><img class="hill" src="../public/ink/mountains.webp" />
+<div class="lap">
+  <div class="scr" id="interview">
+    <div class="top">Backend Engineer interview <span class="pill">● Live 12:48</span></div>
+    <div class="row">
+      <div style="width: 400px">
+        <div class="card" style="text-align: center; padding: 24px"><svg viewBox="0 0 600 700" height="190"><image href="../public/ink/robot.webp" width="600" height="700" /><g fill="#ffe3a0"><rect x="236" y="212" width="38" height="56" rx="19" /><rect x="326" y="212" width="38" height="56" rx="19" /><circle cx="300" cy="56" r="17" /></g><path d="M282 284Q300 302 318 284" fill="none" stroke="#ffe3a0" stroke-width="6" stroke-linecap="round" /></svg><div style="font-weight: 600">AI interviewer</div><div class="soft">Listening…</div><div class="wave" id="w1"></div></div>
+        <div class="soft" style="margin-top: 14px">Question 4 of 7</div><div class="bar" style="margin-top: 7px"><i style="width: 57%"></i></div>
+      </div>
+      <div style="flex: 1">
+        <h4>Live transcript</h4>
+        <div class="say"><b>AI interviewer</b>How would you keep a queue from losing jobs?</div>
+        <div class="say me"><b>Candidate</b>I'd acknowledge a job only after the worker finishes it.</div>
+        <div class="say"><b>AI interviewer</b>Good. What happens if that worker crashes halfway?</div>
+        <div class="say me"><b>Candidate</b>The job times out, goes back in the queue and another worker picks it up…</div>
+      </div>
+    </div>
+  </div>
+  <div class="scr" id="dialer">
+    <div class="top">Outbound campaign <span class="pill">● Running</span></div>
+    <div class="row" style="margin-bottom: 20px">
+      <div class="card" style="flex: 1"><div class="soft">Calls in progress</div><div class="num">1,024</div></div>
+      <div class="card" style="flex: 1"><div class="soft">Waiting in queue</div><div class="num">3,560</div></div>
+      <div class="card" style="flex: 1"><div class="soft">Workers active</div><div class="num">32</div></div>
+    </div>
+    <div class="row">
+      <div class="card" style="flex: 1.15"><h4>Live calls</h4><table>
+        <tr><td>Contact 0418</td><td class="soft">Talking</td><td>01:42</td></tr><tr><td>Contact 0419</td><td class="soft">Talking</td><td>00:57</td></tr>
+        <tr><td>Contact 0420</td><td class="soft">Ringing</td><td>00:06</td></tr><tr><td>Contact 0421</td><td class="soft">WhatsApp sent</td><td>✓</td></tr><tr><td>Contact 0422</td><td class="soft">Talking</td><td>02:15</td></tr></table></div>
+      <div class="card" style="flex: 1"><h4>Contact 0418</h4><div class="say"><b>AI agent</b>Is now a good time to talk about the role?</div><div class="say me"><b>Contact</b>Yes, go ahead.</div><div class="wave" id="w2" style="height: 70px"></div></div>
+    </div>
+  </div>
+  <div class="scr" id="stealth">
+    <div class="top">Call review <span class="pill">Call ended 08:21</span></div>
+    <div class="row">
+      <div style="flex: 1.1"><div class="card"><h4>Call summary</h4><p>Four years of Node.js experience. Has built payment services, is open to hybrid work and can start in 30 days.</p></div>
+        <div class="card" style="margin-top: 18px"><h4>Transcript</h4><div class="say"><b>Recruiter</b>Tell me about a project you're proud of.</div><div class="say me" style="margin: 0"><b>Candidate</b>I rebuilt our payment retries so failed charges recover on their own.</div></div></div>
+      <div class="card" style="flex: 1"><h4>AI evaluation</h4><div class="num" style="font-size: 58px">8.2<span class="soft" style="font-size: 22px"> / 10</span></div><div id="bars"></div></div>
+    </div>
+  </div>
+</div>
+<div class="base"></div>
+<script>
+  document.querySelector(location.hash || '#interview').style.display = 'block'
+  const wave = (id, n, m) => (document.getElementById(id).innerHTML = Array.from({ length: n }, (_, i) => `<i style="height:${8 + m * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.31))}px"></i>`).join(''))
+  wave('w1', 26, 74); wave('w2', 32, 54)
+  bars.innerHTML = [['Communication', 86], ['Technical depth', 81], ['Relevant experience', 84], ['Role fit', 77]].map(([n, v]) => `<div style="display:flex;justify-content:space-between;margin:17px 0 6px"><span>${n}</span><span>${v / 10}</span></div><div class="bar"><i style="width:${v}%"></i></div>`).join('')
+</script>

@@ -16,9 +16,12 @@ export default function CaseStudies() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex flex-col gap-6 wide:w-[56em] wide:flex-row wide:gap-[2.4em]"
+          className="flex flex-col gap-6 wide:w-[62em] wide:flex-row wide:gap-[2.4em]"
         >
-          <img src={`/ink/${study.art}.webp`} alt="" className="torn aspect-[8/5] w-full wide:h-[17em] wide:w-auto" />
+          <figure className="shrink-0">
+            <img src={`/work/${study.art}.webp`} alt="" className="torn aspect-[8/5] w-full wide:h-[20em] wide:w-auto" />
+            <figcaption className="mt-2 text-[0.78em] text-soft">Illustration with sample data</figcaption>
+          </figure>
           <div>
             <p className="text-[0.85em] font-medium tracking-wide text-seal">{study.tagline}</p>
             <h3 className="mt-1 text-[1.9em] leading-tight font-medium">{study.name}</h3>
@@ -38,7 +41,7 @@ export default function CaseStudies() {
                 onClick={() => setSlug(c.slug)}
                 className={`flex cursor-pointer items-center gap-4 border-l-4 p-2 text-left transition-colors ${on ? 'border-seal bg-seal/8' : 'border-transparent hover:bg-seal/5'}`}
               >
-                <img src={`/ink/${c.art}.webp`} alt="" className={`h-14 w-auto transition wide:h-[4.4em] ${on ? '' : 'grayscale'}`} />
+                <img src={`/work/${c.art}.webp`} alt="" className={`h-14 w-auto transition wide:h-[4.4em] ${on ? '' : 'grayscale'}`} />
                 <span>
                   <span className="block leading-tight font-medium">{c.name}</span>
                   <span className="mt-0.5 block text-[0.82em] leading-snug text-soft">{c.tagline}</span>

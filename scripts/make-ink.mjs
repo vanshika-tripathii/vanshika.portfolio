@@ -6,7 +6,7 @@ import sharp from 'sharp'
 import { WAVE, waveY } from '../src/scroll/wave.js'
 
 const VECTOR = ['brocade', 'roller'] // no filters, stay SVG
-const SCALE = { paper: 1, mountains: 1, stroke: 1.5, enso: 1.5, robot: 2, sun: 2, plum: 1.8, wave: 1, brush: 2, mic: 1.5, phone: 1.5, verdict: 1.5, bamboo: 1.6 }
+const SCALE = { paper: 1, wood: 1, mountains: 1, stroke: 1.5, enso: 1.5, robot: 2, sun: 2, plum: 1.8, wave: 1, brush: 2, mic: 1.5, phone: 1.5, verdict: 1.5, bamboo: 1.6 }
 const only = process.argv.slice(2)
 const jobs = []
 const out = (name, svg) => {
@@ -43,6 +43,9 @@ out('paper', `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><
 // Brocade border: overlapping wave scales
 const scale = (x, y) => [30, 22, 14, 6].map((r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e6d3a6" stroke="#c0a062" stroke-width="1.3"/>`).join('')
 out('brocade', `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="30" viewBox="0 0 60 30"><rect width="60" height="30" fill="#e6d3a6"/>${scale(0, 15)}${scale(60, 15)}${scale(30, 30)}${scale(0, 45)}${scale(60, 45)}</svg>`)
+
+// Wood grain for the project cards
+out('wood', `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="800"><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.0018" numOctaves="5" seed="23"/><feColorMatrix type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.08  0 0 0 0 0.03  0 0 0 5.5 -2.35"/></filter><rect width="900" height="800" fill="#80512f"/><rect width="900" height="800" filter="url(#g)" opacity=".62"/></svg>`)
 
 // Mountain range, one long painting behind every panel
 const W = 3200, H = 420
@@ -109,12 +112,21 @@ ${brush('b', { rough: 9, freq: 0.03, dry: -0.2, sx: 0.05, sy: 0.02, s: 6 })}${br
 // Lacquer roller with gold clouds
 const cloud = (x, y, w) => `<path d="M${x} ${y}h${w}M${x + 16} ${y + 9}h${w * 0.7}M${x - 8} ${y + 18}h${w * 0.55}" />`
 const plum = (x, y, r) => [0, 1, 2, 3, 4].map((k) => { const a = (k * 72 - 90) * Math.PI / 180; return `<circle cx="${x + Math.cos(a) * r}" cy="${y + Math.sin(a) * r}" r="${r * 0.62}"/>` }).join('') + `<circle cx="${x}" cy="${y}" r="${r * 0.25}"/>`
+// Flying crane, about 110 wide, facing left
+const crane = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" stroke="#c9a04e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+<path d="M82 45L112 53M82 47L110 57" stroke="#d9b45e" stroke-width="1.6"/>
+<path d="M44 41Q30 24 34 -6Q39 0 41 4Q43 0 46 -2Q47 6 49 10Q52 7 55 7Q58 24 62 40Z" fill="#e9dcc0"/><path d="M34 -6Q39 0 41 4Q43 0 46 -2Q47 6 49 10Q52 7 55 7L56 14Q44 10 33 6Z" fill="#33211a"/>
+<path d="M38 45Q48 35 64 38Q78 40 92 44Q78 54 60 54Q44 54 38 45Z" fill="#fbf4e2"/>
+<path d="M42 45Q28 50 20 41Q14 34 7 36" fill="none" stroke="#fbf4e2" stroke-width="5"/><path d="M36 47Q27 48 21 41" fill="none" stroke="#33211a" stroke-width="3"/>
+<circle cx="7" cy="36" r="3.6" fill="#fbf4e2" stroke="none"/><path d="M4.5 33.5Q7 31 10 33.5" fill="none" stroke="#a3322a" stroke-width="2.6"/><path d="M4 36.5L-7 39" stroke="#d9b45e" stroke-width="2"/>
+<path d="M50 44Q58 16 92 -4Q90 3 87 7Q93 6 99 7Q95 14 90 17Q96 18 101 21Q94 27 88 28Q92 30 95 33Q82 42 66 46Q56 49 50 44Z" fill="#fbf4e2"/><path d="M92 -4Q90 3 87 7Q93 6 99 7Q95 14 90 17Q96 18 101 21Q94 27 88 28Q92 30 95 33L86 38Q84 18 78 6Z" fill="#33211a"/>
+<path d="M57 41Q64 26 78 13M64 42Q72 30 82 22M71 42Q78 36 85 31" fill="none" stroke-width=".9"/></g>`
 out('roller', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 900" preserveAspectRatio="none"><defs>
 <linearGradient id="g"><stop stop-color="#1e1109"/><stop offset=".18" stop-color="#52301a"/><stop offset=".36" stop-color="#96693f"/><stop offset=".5" stop-color="#6b4226"/><stop offset=".82" stop-color="#3c2210"/><stop offset="1" stop-color="#150b05"/></linearGradient>
 <linearGradient id="k"><stop stop-color="#0d0907"/><stop offset=".35" stop-color="#5a4337"/><stop offset="1" stop-color="#0d0907"/></linearGradient></defs>
 <rect y="14" width="120" height="872" fill="url(#g)"/><rect x="3" width="114" height="30" rx="8" fill="url(#k)"/><rect x="3" y="870" width="114" height="30" rx="8" fill="url(#k)"/>
 <g fill="none" stroke="#d9b45e" stroke-width="2.2" stroke-linecap="round" opacity=".85">${cloud(28, 110, 70)}${cloud(14, 330, 60)}${cloud(36, 560, 66)}${cloud(20, 770, 74)}</g>
-<g fill="none" stroke="#e3c477" stroke-width="1.8" opacity=".9">${plum(62, 220, 15)}${plum(38, 450, 11)}${plum(78, 470, 17)}${plum(52, 680, 15)}</g></svg>`)
+<g fill="none" stroke="#e3c477" stroke-width="1.8" opacity=".9">${plum(62, 175, 13)}${plum(78, 475, 15)}${plum(40, 850 - 40, 11)}</g>${crane(12, 228, 0.92, -6)}${crane(34, 640, 0.76, 8)}</svg>`)
 
 // Long brush stroke behind the results
 const edge = (sign) => Array.from({ length: 81 }, (_, i) => {

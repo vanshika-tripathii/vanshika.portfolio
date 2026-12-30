@@ -1,64 +1,66 @@
+import { useReducedMotion } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { sideProjects } from '../data'
-import { Hanging, Panel, Tags } from './parts'
+import { Panel } from './parts'
 
-const FRAME = 'h-40 rounded-md bg-ink wide:h-[9em]'
-
-const Code = () => (
-  <div aria-hidden="true" className={`${FRAME} flex flex-col justify-center px-5 font-mono leading-relaxed text-paper/85 *:text-[0.85em]`}>
-    <p className="text-paper/50">// before</p>
-    <p className="text-paper/70">- if (user = null) return</p>
-    <p className="mt-2 text-paper/50">// after</p>
-    <p className="text-[#b9d8a5]">+ if (user === null) return</p>
-  </div>
-)
-
-// "3 + 4 = 7" drawn in the air, with the tracked finger at the end of the last stroke
-const Air = () => (
-  <svg viewBox="0 0 480 150" className={`${FRAME} w-full`} aria-hidden="true">
-    <g fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="7">
-      <path stroke="#f3ecd6" d="M52 50Q84 34 86 58Q86 74 66 75Q92 76 90 98Q84 122 50 106M122 78h36M140 60v36M212 42Q194 70 188 86Q212 84 238 86M224 66Q222 92 222 116M268 70h38M268 88h38" />
-      <path stroke="#ffd36b" d="M338 48Q362 44 386 46Q368 78 358 116" />
-    </g>
-    <g stroke="#c9c2ac" strokeWidth="2.5" fill="#c9c2ac">
-      <path fill="none" d="M358 116L386 122L410 128L436 140M410 128L416 106L428 96M416 106L440 108" />
-      {[[358, 116, 7], [386, 122, 4.5], [410, 128, 4.5], [436, 140, 4.5], [416, 106, 4.5], [428, 96, 4.5], [440, 108, 4.5]].map(([x, y, r]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} />
+// Screenshots that slowly fade into each other. Hovering pauses them.
+function Slides({ shots, alt }) {
+  const [at, setAt] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const reduced = useReducedMotion()
+  useEffect(() => {
+    if (reduced || paused || shots.length < 2) return
+    const id = setInterval(() => setAt((n) => (n + 1) % shots.length), 3200)
+    return () => clearInterval(id)
+  }, [reduced, paused, shots.length])
+  return (
+    <div
+      role="img"
+      aria-label={alt}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative aspect-[2/1] overflow-hidden rounded-md bg-ink shadow-[inset_0_0_0_1px_rgb(0_0_0/0.4),0_2px_10px_rgb(0_0_0/0.35)]"
+    >
+      {shots.map((s, i) => (
+        <img key={s} src={`/work/${s}.webp`} alt="" className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${i === at ? 'opacity-100' : 'opacity-0'}`} />
       ))}
-    </g>
-  </svg>
-)
-
-const ART = { code: Code, air: Air }
+    </div>
+  )
+}
 
 export default function SideProject() {
   return (
     <Panel id="side-project" title="Side projects">
-      <div className="mt-8 flex flex-col gap-10 wide:mt-[2.2em] wide:flex-row wide:gap-[2.2em]">
-        {sideProjects.map((p) => {
-          const Art = ART[p.art]
-          return (
-            <Hanging key={p.name} as="article" className="wide:w-[34em]">
-              <Art />
-              <p className="mt-5 text-[0.85em] font-medium text-seal wide:mt-[1.2em]">{p.tagline}</p>
-              <h3 className="mt-1 text-[1.7em] leading-tight font-medium">{p.name}</h3>
-              <p className="mt-2 leading-relaxed text-soft wide:leading-[1.5]">{p.text}</p>
-              <Tags items={p.stack} />
-              <p className="mt-4 flex gap-6 wide:mt-[1em]">
+      <div className="mt-8 flex flex-col gap-10 wide:mt-[2em] wide:flex-row wide:gap-[2.2em]">
+        {sideProjects.map((p) => (
+          <article key={p.name} className="wood rounded-xl p-4 text-paper shadow-[0_14px_30px_rgb(59_36_21/0.35)] transition-transform duration-300 hover:-translate-y-1 wide:w-[36em] wide:p-[1em]">
+            <Slides shots={p.shots} alt={p.alt} />
+            <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 wide:mt-[0.8em]">
+              <h3 className="text-[1.6em] leading-tight font-medium">{p.name}</h3>
+              <p className="flex gap-5">
                 {[
                   ['Live demo', p.live],
                   ['Code', p.code],
                 ].map(
                   ([label, href]) =>
                     href && (
-                      <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`${p.name}: ${label}`} className="font-medium text-seal underline decoration-seal/40 underline-offset-4 hover:decoration-seal">
+                      <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={`${p.name}: ${label}`} className="font-medium underline decoration-paper/50 underline-offset-4 hover:decoration-paper focus-visible:outline-paper">
                         {label}
                       </a>
                     ),
                 )}
               </p>
-            </Hanging>
-          )
-        })}
+            </div>
+            <p className="mt-2 leading-relaxed text-paper/90 wide:mt-[0.4em] wide:leading-[1.5]">{p.text}</p>
+            <ul className="mt-3 flex flex-wrap gap-2 wide:mt-[0.7em] wide:gap-[0.4em]" aria-label="Built with">
+              {p.stack.map((t) => (
+                <li key={t} className="rounded-full border border-paper/45 px-3 py-0.5 text-[0.8em] wide:px-[0.8em]">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </div>
     </Panel>
   )
